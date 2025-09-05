@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bony.booksfx.controller.BookController">
+    <children>
+        <Label text="Book Manager" style="-fx-font-size: 20px; -fx-font-weight: bold;">
+            <VBox.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </VBox.margin>
+        </Label>
+
+        <!-- Form Section -->
+        <VBox style="-fx-border-color: gray; -fx-border-radius: 5;">
+            <VBox.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" />
+            </VBox.margin>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="Book Form" style="-fx-font-weight: bold;" />
+
+                <Label text="Title:" />
+                <TextField fx:id="titleField" promptText="Enter book title" />
+
+                <Label text="Author:" />
+                <TextField fx:id="authorField" promptText="Enter author name" />
+
+                <Label text="Description:" />
+                <TextArea fx:id="descriptionArea" prefRowCount="3" promptText="Enter book description" />
+
+                <Label text="Status:" />
+                <ComboBox fx:id="statusComboBox" maxWidth="200.0" />
+
+                <HBox spacing="10.0">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                    <children>
+                        <Button fx:id="saveButton" onAction="#handleSave" text="Save" />
+                        <Button fx:id="updateButton" onAction="#handleUpdate" text="Update" />
+                        <Button fx:id="deleteButton" onAction="#handleDelete" text="Delete" />
+                        <Button fx:id="clearButton" onAction="#handleClear" text="Clear" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Table Section -->
+        <VBox>
+            <VBox.margin>
+                <Insets left="10.0" right="10.0" />
+            </VBox.margin>
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Books List" style="-fx-font-weight: bold;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="refreshButton" onAction="#handleRefresh" text="Refresh" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="booksTable" prefHeight="300.0">
+                    <columns>
+                        <TableColumn fx:id="isbnColumn" prefWidth="200.0" text="ISBN" />
+                        <TableColumn fx:id="titleColumn" prefWidth="200.0" text="Title" />
+                        <TableColumn fx:id="authorColumn" prefWidth="150.0" text="Author" />
+                        <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Status" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</VBox>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bony.booksfx.controller.ContactController">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #f0f0f0; -fx-padding: 15;">
+            <children>
+                <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" text="Contact Management" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#addNewContact" style="-fx-background-color: #2196F3; -fx-text-fill: white;" text="➕ Add Contact" />
+                <Button onAction="#refreshContacts" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="🔄 Refresh" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="contactTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="firstNameCol" minWidth="100.0" prefWidth="120.0" text="First Name" />
+                <TableColumn fx:id="middleNameCol" minWidth="80.0" prefWidth="90.0" text="Middle Name" />
+                <TableColumn fx:id="lastNameCol" minWidth="100.0" prefWidth="120.0" text="Last Name" />
+                <TableColumn fx:id="phoneNoCol" minWidth="100.0" prefWidth="130.0" text="Phone Number" />
+                <TableColumn fx:id="editColumn" minWidth="80.0" prefWidth="80.0" text="Edit" />
+                <TableColumn fx:id="deleteColumn" minWidth="80.0" prefWidth="80.0" text="Delete" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+        </TableView>
+    </children>
+</VBox>
